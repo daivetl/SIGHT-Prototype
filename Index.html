@@ -1,1 +1,685 @@
+
+
 <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#101010">
+
+<title>SIGHT | Foundation</title>
+
+<style>
+
+:root {
+
+  --gold: #d4af37;
+
+  --bg: #101010;
+
+  --panel: #1b1b1b;
+
+  --ink: #f5edd9;
+
+}
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: var(--bg);
+
+  color: var(--ink);
+
+  font-family: system-ui, sans-serif;
+
+  line-height: 1.6;
+
+}
+
+header {
+
+  text-align: center;
+
+  padding: 32px 16px 20px;
+
+  border-bottom: 1px solid #514426;
+
+}
+
+h1, h2, h3 {
+
+  font-family: Georgia, serif;
+
+  color: var(--gold);
+
+  font-weight: normal;
+
+}
+
+h1 {
+
+  font-size: 48px;
+
+  letter-spacing: 12px;
+
+  margin: 0;
+
+}
+
+.emblem {
+
+  color: var(--gold);
+
+  font-size: 48px;
+
+}
+
+.motto {
+
+  color: #c7b98e;
+
+  font-style: italic;
+
+  font-size: 14px;
+
+}
+
+nav {
+
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding: 16px;
+
+}
+
+button {
+
+  background: #24211a;
+
+  color: var(--gold);
+
+  border: 1px solid #806c35;
+
+  border-radius: 9px;
+
+  padding: 12px 16px;
+
+  font: inherit;
+
+  cursor: pointer;
+
+}
+
+button.active {
+
+  background: var(--gold);
+
+  color: #101010;
+
+}
+
+main {
+
+  max-width: 800px;
+
+  margin: auto;
+
+  padding: 16px;
+
+}
+
+section[hidden] { display: none; }
+
+.card {
+
+  background: var(--panel);
+
+  border: 1px solid #514426;
+
+  border-radius: 16px;
+
+  padding: 20px;
+
+  margin-bottom: 16px;
+
+}
+
+input, textarea, select {
+
+  width: 100%;
+
+  background: #111;
+
+  color: var(--ink);
+
+  border: 1px solid #806c35;
+
+  border-radius: 8px;
+
+  padding: 12px;
+
+  font: inherit;
+
+  margin: 8px 0;
+
+}
+
+textarea { min-height: 110px; }
+
+.small {
+
+  font-size: 13px;
+
+  color: #bcb5a4;
+
+}
+
+.large { font-size: 21px; }
+
+.message {
+
+  padding: 12px;
+
+  margin: 10px 0;
+
+  border-left: 2px solid var(--gold);
+
+  background: #242424;
+
+  overflow-wrap: anywhere;
+
+  white-space: pre-wrap;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 24px;
+
+  color: #998c68;
+
+  font-size: 12px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="emblem" aria-hidden="true">◈</div>
+
+  <h1>SIGHT</h1>
+
+  <div class="motto">
+
+    See clearly. Understand deeply. Live consciously.
+
+  </div>
+
+</header>
+
+<nav aria-label="Main navigation">
+
+  <button class="active" data-page="nexus">Nexus</button>
+
+  <button data-page="insight">InSight</button>
+
+  <button data-page="archive">Archive</button>
+
+  <button data-page="settings">Settings</button>
+
+</nav>
+
+<main>
+
+<section id="nexus">
+
+  <h2>SightNexus</h2>
+
+  <div class="card">
+
+    <h3>Welcome to SIGHT</h3>
+
+    <p>A space for awareness, knowledge, reflection and conscious living.</p>
+
+    <p id="date"></p>
+
+    <p class="small">Foundation prototype 0.1</p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>InSight</h3>
+
+    <p>Your conversational companion for reflection and exploration.</p>
+
+    <button onclick="showPage('insight')">Open InSight</button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>SightArchive</h3>
+
+    <p>A temporary space for thoughts, discoveries and ideas.</p>
+
+    <button onclick="showPage('archive')">Open Archive</button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Innovation Vault</h3>
+
+    <p>Future development modules:</p>
+
+    <p>SocialSight · SightGuard</p>
+
+    <p class="small">Planned — not yet connected.</p>
+
+  </div>
+
+</section>
+
+<section id="insight" hidden>
+
+  <h2>InSight</h2>
+
+  <div class="card">
+
+    <p class="small">
+
+      Demonstration mode. No external AI service connected.
+
+    </p>
+
+    <div id="messages" aria-live="polite">
+
+      <div class="message">InSight: What would you like to explore today?</div>
+
+    </div>
+
+    <textarea id="prompt" aria-label="Your message"
+
+      placeholder="Share a thought or question..."></textarea>
+
+    <button onclick="sendMessage()">Send</button>
+
+    <button onclick="listen()">Microphone</button>
+
+    <button onclick="stopVoice()">Stop voice</button>
+
+    <p id="voiceStatus" class="small" aria-live="polite">
+
+      Microphone inactive
+
+    </p>
+
+  </div>
+
+</section>
+
+<section id="archive" hidden>
+
+  <h2>SightArchive</h2>
+
+  <div class="card">
+
+    <h3>Reflection journal</h3>
+
+    <textarea id="note" aria-label="Journal entry"
+
+      placeholder="Capture a thought..."></textarea>
+
+    <button onclick="saveNote()">Add entry</button>
+
+    <p class="small">
+
+      Entries are temporary and disappear when the page reloads.
+
+      Use sample information only.
+
+    </p>
+
+    <div id="notes" aria-live="polite"></div>
+
+  </div>
+
+</section>
+
+<section id="settings" hidden>
+
+  <h2>Settings</h2>
+
+  <div class="card">
+
+    <h3>Appearance</h3>
+
+    <button onclick="document.body.classList.remove('large')">
+
+      Classic
+
+    </button>
+
+    <button onclick="document.body.classList.add('large')">
+
+      Large print
+
+    </button>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Voice</h3>
+
+    <label>
+
+      <input type="checkbox" id="speakEnabled" style="width:auto">
+
+      Enable spoken responses
+
+    </label>
+
+    <p>Speaking speed</p>
+
+    <select id="speed" aria-label="Speaking speed">
+
+      <option value="0.8">Relaxed</option>
+
+      <option value="1" selected>Natural</option>
+
+      <option value="1.2">Fast</option>
+
+    </select>
+
+    <p class="small">
+
+      Voice availability depends on your browser.
+
+      Speech recognition may use your browser provider's
+
+      external speech processing service.
+
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>Privacy and development</h3>
+
+    <p>No API keys, accounts, analytics or paid integrations
+
+      are included in this prototype.</p>
+
+    <p>Microphone access is optional.</p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  SIGHT FOUNDATION · 0.1<br>
+
+  Ancient wisdom. Future intelligence. Infinite curiosity.
+
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+let recognition = null;
+
+$('date').textContent = new Date().toLocaleDateString(
+
+  undefined, {
+
+    weekday: 'long',
+
+    month: 'long',
+
+    day: 'numeric',
+
+    year: 'numeric'
+
+  }
+
+);
+
+function showPage(page) {
+
+  document.querySelectorAll('main section').forEach(section => {
+
+    section.hidden = section.id !== page;
+
+  });
+
+  document.querySelectorAll('nav button').forEach(button => {
+
+    const active = button.dataset.page === page;
+
+    button.classList.toggle('active', active);
+
+    button.setAttribute('aria-pressed', String(active));
+
+  });
+
+}
+
+document.querySelectorAll('nav button').forEach(button => {
+
+  button.addEventListener('click', () => showPage(button.dataset.page));
+
+});
+
+function addMessage(text) {
+
+  const element = document.createElement('div');
+
+  element.className = 'message';
+
+  element.textContent = text;
+
+  $('messages').appendChild(element);
+
+}
+
+function sendMessage() {
+
+  const message = $('prompt').value.trim();
+
+  if (!message) return;
+
+  addMessage('You: ' + message);
+
+  $('prompt').value = '';
+
+  let reply;
+
+  const lower = message.toLowerCase();
+
+  if (/\b(hello|hi|hey)\b/.test(lower)) {
+
+    reply = 'Welcome to SIGHT. What would you like to explore?';
+
+  } else if (lower.includes('sight')) {
+
+    reply = 'SIGHT is a foundation for awareness, knowledge and conscious living.';
+
+  } else if (lower.includes('help')) {
+
+    reply = 'You can explore the Nexus, write in the Archive, or test our optional voice controls.';
+
+  } else {
+
+    reply = 'Your thought has been received. This demonstration uses preset responses. Full AI conversation is planned for a future version.';
+
+  }
+
+  addMessage('InSight: ' + reply);
+
+  speak(reply);
+
+}
+
+function speak(text) {
+
+  if (!$('speakEnabled').checked) return;
+
+  if (!('speechSynthesis' in window)) {
+
+    $('voiceStatus').textContent = 'Speech output unavailable.';
+
+    return;
+
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.rate = Number($('speed').value);
+
+  window.speechSynthesis.speak(utterance);
+
+}
+
+function listen() {
+
+  if (recognition) return;
+
+  const SpeechRecognition =
+
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+
+    $('voiceStatus').textContent =
+
+      'Voice recognition unavailable. Please type instead.';
+
+    return;
+
+  }
+
+  if (!confirm('Enable microphone for this message? Your browser may process speech externally.')) return;
+
+  try {
+
+    recognition = new SpeechRecognition();
+
+    recognition.lang = 'en-US';
+
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+
+      $('voiceStatus').textContent = 'Listening...';
+
+    };
+
+    recognition.onresult = event => {
+
+      $('prompt').value = event.results[0][0].transcript;
+
+    };
+
+    recognition.onerror = () => {
+
+      $('voiceStatus').textContent =
+
+        'Microphone unavailable or permission denied. You can type instead.';
+
+    };
+
+    recognition.onend = () => {
+
+      recognition = null;
+
+      if ($('voiceStatus').textContent === 'Listening...') {
+
+        $('voiceStatus').textContent = 'Microphone inactive';
+
+      }
+
+    };
+
+    recognition.start();
+
+  } catch (error) {
+
+    recognition = null;
+
+    $('voiceStatus').textContent =
+
+      'Unable to start microphone. Please type instead.';
+
+  }
+
+}
+
+function stopVoice() {
+
+  if (recognition) recognition.abort();
+
+  if ('speechSynthesis' in window) {
+
+    window.speechSynthesis.cancel();
+
+  }
+
+  $('voiceStatus').textContent = 'Voice stopped';
+
+}
+
+function saveNote() {
+
+  const value = $('note').value.trim();
+
+  if (!value) return;
+
+  const entry = document.createElement('div');
+
+  entry.className = 'message';
+
+  entry.textContent = new Date().toLocaleString() + '\n' + value;
+
+  $('notes').prepend(entry);
+
+  $('note').value = '';
+
+}
+
+showPage('nexus');
+
+</script>
+
+</body>
+
+</html>
